@@ -39,8 +39,10 @@ codegen-framework:
 		--input codegen/provider_code_spec.json \
 		--output internal
 
+# Set TF_VERSION to make tfplugindocs download that Terraform version. Without
+# it, tfplugindocs uses terraform from PATH or downloads the latest release.
 docs:
-	go tool tfplugindocs generate --provider-name ngrok
+	go tool tfplugindocs generate --provider-name ngrok $(if $(TF_VERSION),--tf-version $(TF_VERSION))
 
 docs-validate:
 	go tool tfplugindocs validate --provider-name ngrok

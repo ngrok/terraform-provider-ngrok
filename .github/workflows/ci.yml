@@ -52,8 +52,9 @@ jobs:
           cache: true
       # tfplugindocs is pinned in go.mod (tool directive) and run via `go tool`,
       # so docs regeneration is reproducible and can be drift-checked in CI.
+      # Pin Terraform so tfplugindocs does not download the latest HashiCorp release.
       - name: Regenerate docs
-        run: make docs
+        run: make docs TF_VERSION=1.16.0
       - name: Verify committed docs are up to date
         run: |
           git diff --exit-code -- docs/ || { \
