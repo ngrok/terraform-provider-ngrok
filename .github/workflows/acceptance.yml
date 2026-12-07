@@ -21,4 +21,6 @@ jobs:
       - run: go test ./... -v -timeout 120m
         env:
           TF_ACC: "1"
+          # Pin Terraform so a new, unvetted HashiCorp release never runs with NGROK_API_KEY.
+          TF_ACC_TERRAFORM_VERSION: "1.16.0"
           NGROK_API_KEY: ${{ secrets.NGROK_API_KEY }}
