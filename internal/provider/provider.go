@@ -80,8 +80,9 @@ func (p *ngrokProvider) Configure(ctx context.Context, req provider.ConfigureReq
 			"The provider is using a legacy ngrok API key. It still works, but we recommend access tokens. To switch:\n\n"+
 				"1. Create an access token with the read and write scopes your configuration needs. See https://ngrok.com/docs/iam/access-tokens.\n"+
 				"2. Replace the value of api_key in the provider configuration, or of the NGROK_API_KEY environment variable, with the token.\n"+
-				"3. Run terraform plan to verify the token. A plan only reads, so it does not check write scopes.\n"+
-				"4. Revoke the old API key once nothing else uses it.",
+				"3. Run terraform plan against existing ngrok resources to check read access. A plan can skip API calls.\n"+
+				"4. Confirm that the token has the write scopes you need. A plan does not check them.\n"+
+				"5. Revoke the old API key once nothing else uses it.",
 		)
 	}
 
