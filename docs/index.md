@@ -10,9 +10,18 @@ The ngrok provider is used to interact with the [ngrok API](https://ngrok.com/do
 
 ## Authentication
 
-The provider requires an ngrok API key. You can create one in the [ngrok dashboard](https://dashboard.ngrok.com/api-keys).
+The provider requires an ngrok [access token](https://ngrok.com/docs/iam/access-tokens). Create one in the [ngrok dashboard](https://dashboard.ngrok.com/access-tokens) with the scopes your configuration needs: `read` scopes for data sources, and `read` and `write` scopes for resources that Terraform manages.
 
-Set it via the `NGROK_API_KEY` environment variable (recommended) or in the provider configuration block.
+Set it via the `NGROK_API_KEY` environment variable (recommended) or as `api_key` in the provider configuration block. If you set both, the provider uses `api_key`.
+
+### Migrate from a legacy API key
+
+We recommend access tokens over legacy API keys. `NGROK_API_KEY` and `api_key` accept either. Starting in v0.8.3, the provider shows a warning when it uses a legacy API key. To switch:
+
+1. Create an access token with the scopes your configuration needs.
+2. Replace the value of `NGROK_API_KEY` or `api_key` with the token.
+3. Run `terraform plan` to verify the token. A plan only reads, so it does not check `write` scopes.
+4. Revoke the old API key once nothing else uses it.
 
 ## Example Usage
 
@@ -26,12 +35,12 @@ terraform {
   }
 }
 
-# Configure via NGROK_API_KEY environment variable (recommended)
+# Set the NGROK_API_KEY environment variable to an access token (recommended)
 provider "ngrok" {}
 
 # Or configure explicitly
 # provider "ngrok" {
-#   api_key = "your-api-key"
+#   api_key = "ngrok_pat_YOUR_TOKEN"
 # }
 ```
 
@@ -41,4 +50,4 @@ provider "ngrok" {}
 ### Optional
 
 - `api_base_url` (String) The base URL for the ngrok API. Defaults to https://api.ngrok.com. Can also be set via the NGROK_API_BASE_URL environment variable.
-- `api_key` (String, Sensitive) The ngrok API key. Can also be set via the NGROK_API_KEY environment variable.
+- `api_key` (String, Sensitive) The ngrok access token, which starts with ngrok_pat_. Legacy API keys also work, but access tokens are recommended. Can also be set via the NGROK_API_KEY environment variable.

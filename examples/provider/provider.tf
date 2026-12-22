@@ -7,10 +7,10 @@ terraform {
   }
 }
 
-# Configure via NGROK_API_KEY environment variable (recommended)
+# Set the NGROK_API_KEY environment variable to an access token (recommended)
 provider "ngrok" {}
 
 # Or configure explicitly
 # provider "ngrok" {
-#   api_key = "your-api-key"
+#   api_key = "ngrok_pat_YOUR_TOKEN"
 # }

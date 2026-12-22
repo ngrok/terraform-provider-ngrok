@@ -102,6 +102,8 @@ terraform plan
 
 For resources that carry over (reserved domains, reserved addresses, API keys, credentials, certificates, IP policies, etc.), the plan should show **no changes**. If it does, review the diff — it likely indicates a field that needs to be removed.
 
+-> **Note:** Your legacy API key still works, but v0.8.3 and later warn you to replace it with an access token. See [Migrate from a legacy API key](https://registry.terraform.io/providers/ngrok/ngrok/latest/docs#migrate-from-a-legacy-api-key).
+
 ### Step 6: Replace Edge Workflows with Cloud Endpoints
 
 The core migration task is replacing your edge + backend + endpoint configuration setup with the new `ngrok_cloud_endpoint` resource and traffic policy. See the [example migration](#example-migration) below.

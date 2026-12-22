@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"os"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
@@ -42,7 +43,7 @@ func (p *ngrokProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp
 		Description: "Interact with the ngrok API.",
 		Attributes: map[string]schema.Attribute{
 			"api_key": schema.StringAttribute{
-				Description: "The ngrok API key. Can also be set via the NGROK_API_KEY environment variable.",
+				Description: "The ngrok access token, which starts with ngrok_pat_. Legacy API keys also work, but access tokens are recommended. Can also be set via the NGROK_API_KEY environment variable.",
 				Optional:    true,
 				Sensitive:   true,
 			},
@@ -67,10 +68,21 @@ func (p *ngrokProvider) Configure(ctx context.Context, req provider.ConfigureReq
 	}
 	if apiKey == "" {
 		resp.Diagnostics.AddError(
-			"Missing API Key",
-			"The ngrok API key must be set in the provider configuration or via the NGROK_API_KEY environment variable.",
+			"Missing Access Token",
+			"Set api_key in the provider configuration or the NGROK_API_KEY environment variable to an ngrok access token. "+
+				"To create one, see https://ngrok.com/docs/iam/access-tokens.",
 		)
 		return
+	}
+	if !strings.HasPrefix(apiKey, "ngrok_pat_") {
+		resp.Diagnostics.AddWarning(
+			"Legacy API Key in Use",
+			"The provider is using a legacy ngrok API key. It still works, but we recommend access tokens. To switch:\n\n"+
+				"1. Create an access token with the read and write scopes your configuration needs. See https://ngrok.com/docs/iam/access-tokens.\n"+
+				"2. Replace the value of api_key in the provider configuration, or of the NGROK_API_KEY environment variable, with the token.\n"+
+				"3. Run terraform plan to verify the token. A plan only reads, so it does not check write scopes.\n"+
+				"4. Revoke the old API key once nothing else uses it.",
+		)
 	}
 
 	var opts []ngrok.ClientConfigOption
