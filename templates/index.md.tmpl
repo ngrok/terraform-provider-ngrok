@@ -10,9 +10,19 @@ The ngrok provider is used to interact with the [ngrok API](https://ngrok.com/do
 
 ## Authentication
 
-The provider requires an ngrok API key. You can create one in the [ngrok dashboard](https://dashboard.ngrok.com/api-keys).
+We recommend an ngrok [access token](https://ngrok.com/docs/iam/access-tokens). Legacy API keys also work. Create a token in the [ngrok dashboard](https://dashboard.ngrok.com/access-tokens) with the scopes your configuration needs: `read` scopes for data sources, and `read` and `write` scopes for resources that Terraform manages.
 
-Set it via the `NGROK_API_KEY` environment variable (recommended) or in the provider configuration block.
+Set it via the `NGROK_API_KEY` environment variable (recommended) or as `api_key` in the provider configuration block. If you set both, the provider uses `api_key`.
+
+### Migrate from a legacy API key
+
+`NGROK_API_KEY` and `api_key` accept either. Starting in v0.8.3, the provider shows a warning when it uses a legacy API key. To switch:
+
+1. Create an access token with the scopes your configuration needs.
+2. Replace the value of `NGROK_API_KEY` or `api_key` with the token.
+3. Run `terraform plan` against existing ngrok resources to check read access. A plan can skip API calls.
+4. Confirm that the token has the `write` scopes you need. A plan does not check them.
+5. Revoke the old API key once nothing else uses it.
 
 ## Example Usage
 

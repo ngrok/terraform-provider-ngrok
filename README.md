@@ -41,7 +41,9 @@ resource "ngrok_cloud_endpoint" "example" {
 }
 ```
 
-Configure the API key via the `NGROK_API_KEY` environment variable or in the provider block.
+Create an [access token](https://ngrok.com/docs/iam/access-tokens) with the scopes your configuration needs. Set it via the `NGROK_API_KEY` environment variable or as `api_key` in the provider block.
+
+We recommend access tokens over legacy API keys. Both inputs accept either, but a legacy API key shows a warning. To switch, see [Migrate from a legacy API key](docs/index.md#migrate-from-a-legacy-api-key).
 
 ## Resources
 
