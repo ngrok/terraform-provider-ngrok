@@ -201,8 +201,8 @@ github.com/mitchellh/mapstructure v1.5.0/go.mod h1:bFUtVrKA4DC2yAKiSyO/QUcy7e+RR
 github.com/mitchellh/reflectwalk v1.0.0/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
 github.com/mitchellh/reflectwalk v1.0.2 h1:G2LzWKi524PWgd3mLHV8Y5k7s6XUvT0Gef6zxSIeXaQ=
 github.com/mitchellh/reflectwalk v1.0.2/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
-github.com/ngrok/ngrok-api-go/v9 v9.0.0 h1:dBTOl+PK8oUN/WAores6V/CTlyPEqD8yH70ToDSuAWg=
-github.com/ngrok/ngrok-api-go/v9 v9.0.0/go.mod h1:Y6SGu3WzfTRGJiHVSk2REXp3cmi0cEsAvJDsb30dBuU=
+github.com/ngrok/ngrok-api-go/v9 v9.1.0 h1:kOvaQqwdRIbUnYQo795en1KGv5Ut1uy87SlgoT1l0Ds=
+github.com/ngrok/ngrok-api-go/v9 v9.1.0/go.mod h1:Y6SGu3WzfTRGJiHVSk2REXp3cmi0cEsAvJDsb30dBuU=
 github.com/nxadm/tail v1.4.4/go.mod h1:kenIhsEOeOJmVchQTgglprH7qJGnHDVpk1VPCcaMI8A=
 github.com/nxadm/tail v1.4.8 h1:nPr65rt6Y5JFSKQO7qToXr7pePgD6Gwiw05lkbyAQTE=
 github.com/nxadm/tail v1.4.8/go.mod h1:+ncqLTQzXmGhMZNUePPaPqPvBxHAIsmXswZKocGu+AU=
